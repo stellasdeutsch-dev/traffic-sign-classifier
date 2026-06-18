@@ -1,0 +1,33 @@
+# Virtual environment
+.venv/
+venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+
+# Data & models (never commit large binaries / personal photos)
+data/
+models/
+*.pt
+*.pth
+*.ckpt
+
+# Images (raw photo dumps); keep README/figures tracked explicitly if needed
+*.jpg
+*.jpeg
+*.png
+*.ppm
+*.bmp
+# but DO track curated result figures
+!outputs/**/*.png
+!docs/**/*.png
+
+# OS / editor
+.DS_Store
+*.swp
+.idea/
+.vscode/

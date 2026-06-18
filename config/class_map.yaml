@@ -1,0 +1,28 @@
+# Maps each folder name under data/mine/ to its GTSRB class id (0..42).
+# This is the single source of truth for which signs you collected; the subset
+# S = set(values) defines the label space used for the zero-shot baseline and
+# fine-tuning. Add a line whenever you start collecting a new sign class.
+#
+# Folder layout expected:
+#   data/mine/<folder_name>/<instance_id>/<photo>_<tags>.jpg
+# e.g. data/mine/stop/stop_sign_01/stop_sign_01_night_rain.jpg
+#
+# See src/gtsrb_classes.py for the full id -> name table.
+
+speed_30:        1
+speed_50:        2
+speed_70:        4
+no_passing:      9
+priority_road:   12
+yield:           13
+stop:            14
+no_entry:        17
+general_caution: 18
+road_work:       25
+pedestrians:     27
+children:        28
+turn_right:      33
+turn_left:       34
+ahead_only:      35
+keep_right:      38
+roundabout:      40
