@@ -52,6 +52,17 @@ def fit(cfg: CFG.__class__) -> Path:
     epochs = cfg.smoke_epochs if smoke else cfg.epochs
     scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=epochs)
 
+    def save_ckpt(state, val_acc):
+        torch.save({
+            "model_state": state,
+            "backbone": cfg.backbone,
+            "num_classes": cfg.num_classes_gtsrb,
+            "img_size": cfg.img_size,
+            "data_config": {"mean": list(mean), "std": list(std)},
+            "best_val_acc": val_acc,
+            "cfg": dataclasses.asdict(cfg),
+        }, ckpt_path)
+
     history = {k: [] for k in ("train_loss", "train_acc", "val_loss", "val_acc")}
     best_acc, best_state, patience = 0.0, None, 0
 
@@ -72,25 +83,18 @@ def fit(cfg: CFG.__class__) -> Path:
             best_acc = va["acc"]
             best_state = {k: v.cpu().clone() for k, v in model.state_dict().items()}
             patience = 0
+            save_ckpt(best_state, best_acc)   # checkpoint each improvement, so an
+                                              # interrupted run never loses progress
         else:
             patience += 1
             if patience >= cfg.early_stop_patience and not smoke:
                 print(f"early stopping at epoch {epoch} (best val acc {best_acc:.3f})")
                 break
 
-    # Restore best weights and persist a self-describing checkpoint.
+    # Restore best weights (already on disk) for the final test eval.
     if best_state is not None:
         model.load_state_dict(best_state)
-    torch.save({
-        "model_state": model.state_dict(),
-        "backbone": cfg.backbone,
-        "num_classes": cfg.num_classes_gtsrb,
-        "img_size": cfg.img_size,
-        "data_config": {"mean": list(mean), "std": list(std)},
-        "best_val_acc": best_acc,
-        "cfg": dataclasses.asdict(cfg),
-    }, ckpt_path)
-    print(f"saved checkpoint -> {ckpt_path}  (best val acc {best_acc:.3f})")
+    print(f"saved checkpoint -> {ckpt_path}  (best val acc {best_acc:.3f})", flush=True)
 
     # Final test eval + artifacts.
     plot_training_curves(history, out_dir / "training_curves.png", title="(GTSRB)")

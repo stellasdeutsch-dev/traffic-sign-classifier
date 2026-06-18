@@ -78,7 +78,7 @@ class Cfg:
 
     # optimisation
     batch_size: int = 64
-    epochs: int = 30
+    epochs: int = 20
     lr: float = 3e-4
     weight_decay: float = 1e-4
     label_smoothing: float = 0.0
