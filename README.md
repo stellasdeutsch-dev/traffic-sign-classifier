@@ -44,7 +44,14 @@ beyond a single accuracy number.
 | **Official GTSRB test accuracy** (held-out) | **93.4%** |
 | Training time | ~14 min (20 epochs, ~50s/epoch) |
 
-See `outputs/training_curves.png` and `outputs/confusion_gtsrb.png`.
+![Training curves](outputs/training_curves.png)
+
+Clean convergence; validation tracks training (validation uses the eval
+transform, no augmentation, so it sits slightly higher).
+
+![GTSRB test confusion matrix](outputs/confusion_gtsrb.png)
+
+Strong diagonal; the off-diagonal mass sits on visually near-identical signs.
 
 > **A methodological aside worth noting:** the validation split (carved from
 > GTSRB-*train*) reaches 99.9%, but the *official* held-out test set only 93.4%.
@@ -71,6 +78,15 @@ photos (see **Add your photos**) and run the final three commands:
 Plain-English takeaways are written to **`FINDINGS.md`**.
 
 ---
+
+## Dataset
+
+GTSRB: 26,640 training / 12,630 test images across 43 German traffic-sign
+classes, with a **~10× class imbalance** (handled via inverse-frequency loss
+weights computed from the train split only).
+
+![GTSRB class distribution](outputs/class_distribution.png)
+![GTSRB sample grid](outputs/sample_grid.png)
 
 ## Methodology
 
